@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Dilnaz Tubekbayeva, an Information Systems student at KBTU and aspiring .NET developer.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#faf7f4">
+  <title>Dilnaz Tubekbayeva — Personal Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/translations.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-layout">
+      <a class="mark" href="#home" aria-label="Home" data-label="home">dt.</a>
+      <nav id="navigation" aria-label="Main navigation" data-label="nav">
+        <ul>
+        <li><a href="#home" data-i18n="home">Home</a></li>
+        <li><a href="#about" data-i18n="about">About me</a></li>
+        <li><a href="#education" data-i18n="education">Education</a></li>
+        <li><a href="#skills" data-i18n="skills">Skills</a></li>
+        <li><a href="#projects" data-i18n="projects">Projects</a></li>
+        <li><a href="#activities" data-i18n="activities">Growth</a></li>
+        <li><a href="#plans" data-i18n="plans">Future plans</a></li>
+        <li><a href="#contact" data-i18n="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="controls">
+        <label class="sr-only" for="language" data-i18n="language">Website language</label>
+        <div class="language-picker">
+          <select id="language" hidden>
+            <option value="en" lang="en">EN · English</option>
+            <option value="ru" lang="ru">RU · Русский</option>
+            <option value="kk" lang="kk">KK · Қазақша</option>
+            <option value="it" lang="it">IT · Italiano</option>
+          </select>
+        </div>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu" data-label="menu" hidden>
+          <span class="hamburger" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" id="home" aria-labelledby="name">
+      <div class="intro" data-enter>
+        <p class="eyebrow" data-i18n="folio">Personal portfolio</p>
+        <h1 id="name"><span data-i18n="first">Dilnaz</span> <span data-i18n="last">Tubekbayeva</span></h1>
+        <div class="intro-role"><p data-i18n="role">Information Systems student at KBTU</p><p data-i18n="aspiring">Aspiring .NET developer</p></div>
+        <a class="button" href="#projects"><span data-i18n="view">View my projects</span> <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="portrait">
+        <img src="assets/images/IMG_1459.jpg" alt="Dilnaz Tubekbayeva" width="811" height="1197">
+      </div>
+    </section>
+    <section class="band" id="about">
+      <div class="wrap about-layout">
+        <h2 data-i18n="about">About me</h2>
+        <div>
+          <p class="lead" data-i18n="bio">I’m an Information Systems student at Kazakh-British Technical University. I was born and raised in Kostanay, and I now live and study in Almaty.</p>
+          <p data-i18n="bioDevelopment">I’m interested in software development, modern technologies, and building user-friendly digital solutions. I’m currently focusing on .NET development, improving my programming skills, and applying what I learn in hands-on projects.</p>
+          <p data-i18n="bioInterests">I enjoy learning new things, tackling problems that call for creative thinking, and seeing the results of my work. In my free time, I like reading books, listening to music, and volunteering.</p>
+          <p data-i18n="bioGoal">My goal is to become a skilled developer, build useful software products, and keep growing both professionally and personally.</p>
+          <dl class="places">
+            <div><dt data-i18n="hometown">Hometown</dt><dd data-i18n="kostanay">Kostanay, Kazakhstan</dd></div>
+            <div><dt data-i18n="studying">Studying in</dt><dd data-i18n="almaty">Almaty, Kazakhstan</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="education">
+      <h2 data-i18n="education">Education</h2>
+      <div class="education-layout">
+        <ol class="timeline">
+          <li>
+            <p class="education-location" data-i18n="almaty">Almaty, Kazakhstan</p>
+            <h3 data-i18n="university">Kazakh-British Technical University</h3>
+            <p data-i18n="uniDetail">School of Information Technology and Engineering (SITE) · Information Systems</p>
+          </li>
+          <li>
+            <p class="education-location" data-i18n="kostanay">Kostanay, Kazakhstan</p>
+            <h3 data-i18n="school">School No. 23</h3>
+          </li>
+        </ol>
+        <div class="coursework-panel">
+          <h3 data-i18n="coursework">Selected coursework</h3>
+          <dl class="coursework">
+            <div><dt data-i18n="oop">Object-Oriented Programming</dt><dd data-i18n="oopDesc">Classes, objects, and principles for structuring software.</dd></div>
+            <div><dt data-i18n="web">Web Development</dt><dd data-i18n="webDesc">Fundamentals of building websites and web applications.</dd></div>
+            <div><dt data-i18n="enterprise">Enterprise Architecture</dt><dd data-i18n="enterpriseDesc">How information systems support business processes.</dd></div>
+            <div><dt data-i18n="statistics">Statistics</dt><dd data-i18n="statisticsDesc">Methods for summarizing and interpreting data.</dd></div>
+            <div><dt data-i18n="english">English (B2)</dt><dd data-i18n="englishDesc">Upper-intermediate English communication.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="band" id="skills">
+      <div class="wrap split">
+        <h2 data-i18n="technical">Technical skills</h2>
+        <div class="skills-grid">
+        <div><h3 data-i18n="programming">Programming languages</h3><ul class="tags"><li>C#</li><li>C++</li><li>Java</li><li>Python</li></ul></div>
+        <div><h3 data-i18n="frameworks">Frameworks</h3><ul class="tags"><li>Django</li></ul></div>
+        <div><h3 data-i18n="databases">Databases</h3><ul class="tags"><li>MySQL</li><li>PostgreSQL</li></ul></div>
+        <div><h3 data-i18n="dotnet">.NET Development</h3><ul class="tags"><li>Entity Framework Core</li><li>LINQ</li></ul></div>
+        <div><h3 data-i18n="tools">Tools</h3><ul class="tags"><li>Docker</li></ul></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="projects">
+      <h2 data-i18n="academic">Academic projects</h2>
+      <div class="project-grid">
+        <article class="project">
+          <div class="project-art">
+            <img src="assets/images/university-system.png" width="1290" height="568" alt="Main menu of the university system in a terminal" data-alt="projectImage1" loading="lazy">
+          </div>
+          <h3 data-i18n="projectOne">University Management System</h3>
+          <p data-i18n="projectOneDesc">A console-based academic application demonstrating object-oriented programming principles.</p>
+        </article>
+        <article class="project">
+          <div class="project-art project-art--zoom">
+            <img src="assets/images/online-book-platform.png" width="2940" height="1912" alt="Sign-in page of the online book platform" data-alt="projectImage2" loading="lazy">
+          </div>
+          <h3 data-i18n="projectTwo">Online Book Platform</h3>
+          <p data-i18n="projectTwoDesc">A web-based platform designed for discovering, searching, reading, and purchasing books.</p>
+        </article>
+        <article class="project">
+          <div class="project-art project-art--zoom">
+            <img src="assets/images/food-delivery.png" width="2940" height="1912" alt="BiteBox home page with dishes and menu categories" data-alt="projectImage3" loading="lazy">
+          </div>
+          <h3 data-i18n="projectThree">Food Delivery System</h3>
+          <p data-i18n="projectThreeDesc">A web application designed for online food ordering and delivery.</p>
+        </article>
+      </div>
+    </section>
+    <section class="wrap section" id="activities">
+      <h2 data-i18n="experience">Growth and interests</h2>
+      <dl class="activities">
+        <div><dt data-i18n="development">Professional development</dt><dd><span data-i18n="epam">EPAM .NET Development course</span><span data-i18n="progress">In progress</span></dd></div>
+        <div><dt data-i18n="achievements">Achievements</dt><dd><span data-i18n="english">English (B2)</span></dd></div>
+        <div><dt data-i18n="volunteering">Volunteering</dt><dd><span data-i18n="marathon">Almaty Marathon volunteer</span></dd></div>
+        <div><dt data-i18n="hobbies">Hobbies</dt><dd><span data-i18n="interests">Reading books and listening to music</span></dd></div>
+      </dl>
+    </section>
+    <section class="band plans" id="plans">
+      <div class="wrap">
+        <h2 data-i18n="plans">Future plans</h2>
+        <div class="plans-copy">
+          <p data-i18n="goal">I want to grow as a software developer and take real projects from idea to testing. I’d like to learn to work in a team, discuss technical decisions, and incorporate user feedback.</p>
+          <p data-i18n="growth">Backend development with .NET is one area I want to explore further. I plan to get more practice with C#, databases, and API design, and to better understand how applications are built and maintained as they grow.</p>
+          <p data-i18n="planInternship">In the near future, I’d like to do an internship, put what I’ve learned into practice, and discover which kinds of development work I most enjoy. In the long run, my goal is to build useful products that are easy for people to use.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section split" id="contact">
+      <div>
+        <h2 data-i18n="contact">Contact</h2>
+        <ul class="profile-links">
+          <li><a href="https://github.com/Dilnaz-tdg" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/dilnaz-tubekbayeva-9b7611448/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="privacy-panel">
+        <h3 data-i18n="privacy">Privacy statement</h3>
+        <p data-i18n="privacyOne">This personal portfolio has no registration or data collection forms.</p>
+        <p data-i18n="privacyTwo">Your browser stores only your language choice.</p>
+        <p data-i18n="privacyThree">The host and external sites may process technical data under their own privacy policies.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span><span data-i18n="first">Dilnaz</span> <span data-i18n="last">Tubekbayeva</span></span>
+    <a class="back-to-top" href="#top" aria-label="Back to top" data-label="back" hidden><span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
