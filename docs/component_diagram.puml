@@ -1,0 +1,49 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+skinparam component {
+    BackgroundColor #EEF2EC
+    BorderColor #52735D
+    FontColor #20382B
+}
+
+actor "Website Visitor" as Visitor
+
+node "Web Browser" {
+
+    component "HTML Interface" as HTML
+    component "CSS Stylesheet" as CSS
+    component "JavaScript Controller" as JS
+
+    component "Navigation Module" as NAV
+    component "Language Module" as LANG
+    component "Translation Data\nKK / RU / EN / IT" as TR
+    component "Media Assets" as ASSETS
+
+    database "Browser LocalStorage" as LS
+}
+
+node "InfinityFree Hosting" {
+
+    artifact "Static Website Files" as FILES
+}
+
+Visitor --> HTML : Interacts with
+
+HTML --> CSS : Applies styles
+HTML --> JS : Loads scripts
+HTML --> ASSETS : Displays media
+
+JS --> NAV : Controls navigation
+JS --> LANG : Manages localization
+
+LANG --> TR : Reads translations
+LANG --> LS : Saves and restores language
+LANG --> HTML : Updates content and metadata
+
+HTML ..> FILES : Loaded via HTTPS
+
+@enduml

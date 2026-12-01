@@ -1,0 +1,44 @@
+@startuml
+
+left to right direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam usecase {
+    BackgroundColor #EEF2EC
+    BorderColor #52735D
+    FontColor #20382B
+}
+
+actor "Website Visitor" as Visitor
+
+rectangle "Personal Portfolio Website" {
+
+    usecase "View Personal Introduction" as UC1
+    usecase "Navigate Website Sections" as UC2
+    usecase "View Education and Coursework" as UC3
+    usecase "View Technical Skills" as UC4
+    usecase "Explore Academic Projects" as UC5
+    usecase "View Achievements and Activities" as UC6
+    usecase "View Future Career Plans" as UC7
+    usecase "Switch Website Language" as UC8
+    usecase "Save Language Preference" as UC9
+    usecase "Access Professional Links" as UC10
+    usecase "Read Privacy Statement" as UC11
+
+}
+
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Visitor --> UC6
+Visitor --> UC7
+Visitor --> UC8
+Visitor --> UC10
+Visitor --> UC11
+
+UC8 ..> UC9 : <<include>>
+
+@enduml

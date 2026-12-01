@@ -1,0 +1,52 @@
+
+flowchart LR
+    A["Personal Portfolio Website"]
+
+    A --> B["Home"]
+    A --> C["About Me"]
+    A --> D["Education"]
+    A --> E["Skills"]
+    A --> F["Projects"]
+    A --> G["Experience and Activities"]
+    A --> H["Future Plans"]
+    A --> I["Contact"]
+
+    B --> B1["Personal Introduction"]
+    B --> B2["Profile Photograph"]
+
+    C --> C1["Personal Background"]
+    C --> C2["Hometown and Interests"]
+
+    D --> D1["KBTU - SITE"]
+    D --> D2["Information Systems"]
+    D --> D3["School No. 23 - Kostanay"]
+    D --> D4["Selected Coursework"]
+
+    E --> E1["Programming Languages"]
+    E --> E2["Frameworks and Technologies"]
+    E --> E3["Databases and Tools"]
+
+    F --> F1["University Management System"]
+    F --> F2["Online Book Platform"]
+    F --> F3["Food Delivery System"]
+
+    G --> G1["EPAM .NET Development"]
+    G --> G2["Achievements"]
+    G --> G3["Almaty Marathon Volunteering"]
+    G --> G4["Reading and Music"]
+
+    H --> H1[".NET Developer"]
+    H --> H2["Professional Growth"]
+
+    I --> I1["GitHub"]
+    I --> I2["LinkedIn"]
+    I --> I3["Privacy Statement"]
+
+    A -.-> J["Global Navigation"]
+    A -.-> K["Language Selector"]
+    K --> K1["KK / RU / EN / IT"]
+
+    classDef root fill:#dce8dc,stroke:#365b46,color:#20382b
+    classDef section fill:#eef2ec,stroke:#749180,color:#20382b
+    class A root
+    class B,C,D,E,F,G,H,I,J,K section
