@@ -1,5 +1,7 @@
 # Prototype test record
 
+The initial matrix and dated regression entries below preserve the local Codex testing history. See [deployed site verification](#deployed-site-verification--2026-12-02) for the later owner-reported results that address previously pending deployment checks.
+
 Executed on 2026-12-01 using headless Chrome 158.0.8127.37 on macOS, served by Python’s static HTTP server over loopback. Browser checks used Chrome DevTools Protocol with reduced motion emulated for deterministic navigation. The responsive check sampled 320, 390, 768, 1024, 1089, 1440 and 1920 CSS pixels in each locale. The 1440 × 900 and 390 × 844 English hero screenshots were visually inspected.
 
 | Test | Requirement | Criterion | Steps and expected result | Actual result and evidence |
@@ -15,7 +17,7 @@ Executed on 2026-12-01 using headless Chrome 158.0.8127.37 on macOS, served by P
 | T09 | FR-15 | AC-09 | Check the title and all three privacy paragraphs in every language locally and after deployment. | Partial. All four local versions matched the dictionaries. Public deployment is pending. |
 | T10 | FR-07, FR-08, FR-09 | AC-10 | Inspect Activities and Future Plans for the supplied background and goal. | Pass. Chrome found B2, the in-progress course, marathon volunteering, reading and the .NET goal. |
 | T11 | FR-13, NFR-03 | AC-11 | Exercise skip link, menu activation and Escape with keyboard, then resize across the breakpoint with each type of header control focused. | Pass on the 2026-12-02 DEF-06 / R02 retest below. Skip, Tab, Enter and Escape passed. |
-| T12 | NFR-05 | AC-12 | Run Lighthouse mobile on the deployed site and record a score of at least 80. | Not run. No deployed site or Lighthouse score. |
+| T12 | NFR-05 | AC-12 | Run Lighthouse mobile on the deployed site and record a score of at least 80. | **Pass on owner-reported deployment evidence.** Navigation mode, Mobile device, performance 94 and 91. Both runs displayed a hosting URL redirection warning. During initial local testing, T12 had not been run because the site was not yet deployed. |
 | T13 | FR-16 | AC-13 | Compare document title, description and HTML language with the active locale. | Pass. Chrome verified all three values in all four languages. |
 | T14 | NFR-06, NFR-07 | AC-14 | Inspect the public files and network behavior, then verify deployed HTTPS. | Partial. Local Chrome observed only same-origin resource loads, no forms and a Content Security Policy. Source review found only assignment-approved personal content and the language preference. Deployed HTTPS is pending. |
 | T15 | NFR-10 | AC-15 | Start with an invalid preference, then simulate an exception when accessing LocalStorage and switch languages. | Pass. Invalid and blocked storage both started in English. Switching to Kazakh worked with storage blocked. |
@@ -127,3 +129,29 @@ Reran the local regression suite in isolated headless Chrome 158.0.8127.107 on m
 After updating the deployment checklist, the local Chrome 158.0.8127.107 regression run passed image decoding and localized image alternatives in all four languages at 390 and 1440 CSS px. The baseline navigation, keyboard, language switching, storage, and seven-width overflow checks also passed. The 384-transition R01 matrix is recorded in the preceding retest.
 
 The eight entries in the README upload tree matched the case-sensitive runtime paths and all existed locally. All four images decoded in the metadata inspection. No EXIF, XMP, or descriptive comments were found in the inspected fields. Visual review confirmed that the web screenshots omit browser chrome and that the terminal capture still shows a handle, workspace path, and names for the owner to confirm before publication. Both JavaScript syntax checks and `git diff --check` passed. Owner content and permission confirmations, hosted HTTPS, and deployed Lighthouse remain pending.
+
+## Deployed site verification · 2026-12-02
+
+The owner reported deploying the portfolio to InfinityFree on December 2, 2026. The ZIP archive was uploaded through File Manager and extracted into `htdocs`. [Public website](https://dilnaz-tubekbayeva.free.nf/) · [GitHub repository](https://github.com/Dilnaz-tdg/personal-portfolio)
+
+### Owner-reported manual checks
+
+| Area | Reported outcome |
+| --- | --- |
+| HTTPS (T14) | Verified on the public URL. |
+| Language switching and preference persistence (T05, T06) | All four languages and preference persistence verified. |
+| Navigation (T02) | Verified on the deployed site. |
+| Image loading and responsive layouts (T07) | Verified on the deployed site. Specific viewport dimensions were not supplied. |
+| Professional links (T08) | Verified on the deployed site. |
+| Privacy statement (T09) | Verified on the deployed site. |
+
+The owner reported that Sofiya Safarova performed independent manual user testing on a laptop. The browser version, per-test steps, and individual results were not supplied. This report does not establish second-browser coverage for T16.
+
+### Owner-reported Lighthouse audits (T12)
+
+| Audit | Performance | Accessibility | Best Practices | SEO |
+| --- | ---: | ---: | ---: | ---: |
+| First | 94 | 100 | 92 | 92 |
+| Second | 91 | 100 | 92 | 92 |
+
+The owner confirmed that both audits ran on the deployed site in Lighthouse **Navigation** mode with the **Mobile** device setting. Both performance scores exceeded the required 80. **NFR-05, AC-12, and T12 passed based on these owner-reported audits.** Both audits displayed a hosting URL redirection warning. Browser version and other test conditions were not supplied. Codex's directly executed local checks are recorded above.

@@ -25,7 +25,20 @@ Open [the portfolio](http://127.0.0.1:8000/) in a browser. No dependency install
 - `TESTING.md` maps acceptance criteria to checks and records results.
 - `AGENTS.md` and `THIRD_PARTY_LICENSES.md` document contributor conventions and asset provenance.
 
-## InfinityFree handoff
+## Deployment
+
+The portfolio was deployed on **December 2, 2026** using InfinityFree File Manager to upload and extract a ZIP archive into `htdocs`. [Public website](https://dilnaz-tubekbayeva.free.nf/) · [GitHub repository](https://github.com/Dilnaz-tdg/personal-portfolio)
+
+The owner verified HTTPS, all four languages, section navigation, image loading, responsive layouts, language preference persistence, professional links, and the privacy statement on the deployed site. The owner also reported independent manual testing by Sofiya Safarova on a laptop.
+
+| Owner-reported Lighthouse audit | Performance | Accessibility | Best Practices | SEO |
+| --- | ---: | ---: | ---: | ---: |
+| First | 94 | 100 | 92 | 92 |
+| Second | 91 | 100 | 92 | 92 |
+
+The owner confirmed that both audits used Lighthouse **Navigation** mode and the **Mobile** device setting. Both performance scores exceeded the required 80, so **NFR-05, AC-12, and T12 passed**. Both audits displayed a hosting URL redirection warning. See [TESTING.md](TESTING.md#deployed-site-verification--2026-12-02) for the deployment evidence and the separate local Codex test history.
+
+### Redeploying on InfinityFree
 
 Create a free InfinityFree site. Use FTP or File Manager to put the following files in the site's assigned `htdocs` directory. Keep the relative paths and letter case exactly as shown.
 
@@ -47,8 +60,6 @@ Keep `docs/`, `.git/`, repository Markdown files, test evidence, and original im
 2. After uploading, open the direct HTTPS subdomain without a `www` prefix in a fresh browser session. Let InfinityFree's initial browser check complete. Confirm that HTTPS works and inspect whether HTTP redirects to HTTPS.
 3. In browser DevTools, reload the page and check that the stylesheet, both scripts, and all four images load. Scroll through Projects to trigger lazy image loading. Check navigation, all four languages, language persistence, and the professional links on mobile and desktop.
 4. Run Lighthouse in mobile mode from the browser after the hosting check completes. Record the conditions and score, along with the public URL, launch date, and release commit or tag.
-
-Hosted HTTPS and deployed Lighthouse remain pending.
 
 [InfinityFree upload rules](https://forum.infinityfree.com/t/why-are-my-files-deleted-after-uploading-them/49310/) · [Free-subdomain HTTPS](https://forum.infinityfree.com/t/why-ssl-doesnt-work-on-www-subdomains-and-other-free-subdomain-ssl-issues/116209) · [Browser security check](https://forum.infinityfree.com/t/browser-security-system-features-and-limitations/49353)
 
