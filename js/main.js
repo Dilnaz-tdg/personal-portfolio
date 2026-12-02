@@ -13,6 +13,8 @@ const navigationLinks = [...navigation.querySelectorAll('a[href^="#"]')];
 const controls = document.querySelector('.controls');
 const compact = matchMedia('(max-width: 68rem)');
 const storageKey = 'portfolio-language';
+const sectionActivationOffset = 20;
+let activeNavigationLink;
 
 function readLanguage() {
   try {
@@ -22,12 +24,23 @@ function readLanguage() {
   }
 }
 
+function distanceFromPageEnd() {
+  const page = document.documentElement;
+  return Math.max(0, page.scrollHeight - page.clientHeight - window.scrollY);
+}
+
+function currentSection(headerBottom) {
+  if (window.scrollY > 0 && distanceFromPageEnd() <= 2) return sections.at(-1);
+  return sections.findLast(section =>
+    section.getBoundingClientRect().top <= headerBottom + sectionActivationOffset) ?? home;
+}
+
 function applyLanguage(language, preservePosition = false) {
   const words = translations[language];
   const headerBottom = header.getBoundingClientRect().bottom;
-  const currentSection = preservePosition &&
-    [...sections].reverse().find(section => section.getBoundingClientRect().top <= headerBottom + 12);
-  const offset = currentSection && currentSection.getBoundingClientRect().top - headerBottom;
+  const section = preservePosition ? currentSection(headerBottom) : null;
+  const offset = section ? section.getBoundingClientRect().top - headerBottom : 0;
+  const endDistance = section === sections.at(-1) ? distanceFromPageEnd() : Infinity;
 
   document.documentElement.lang = language;
   document.title = words.title;
@@ -38,11 +51,15 @@ function applyLanguage(language, preservePosition = false) {
   for (const node of labelledNodes) node.setAttribute('aria-label', words[node.dataset.label]);
   for (const img of translatedImages) img.alt = words[img.dataset.alt];
 
-  if (currentSection) {
+  if (section && endDistance <= 2) {
+    window.scrollBy({ top: distanceFromPageEnd() - endDistance, behavior: 'instant' });
+  } else if (section) {
     const newBottom = header.getBoundingClientRect().bottom;
-    const visibleOffset = Math.max(offset, 12 - currentSection.offsetHeight);
+    // Keep the next section below the activation line if the translation shortens this one.
+    const box = section.getBoundingClientRect();
+    const visibleOffset = Math.max(offset, sectionActivationOffset + 1 - box.height);
     window.scrollBy({
-      top: currentSection.getBoundingClientRect().top - newBottom - visibleOffset,
+      top: box.top - newBottom - visibleOffset,
       behavior: 'instant',
     });
   }
@@ -69,12 +86,20 @@ function setMenu(open) {
 }
 
 function syncMenu() {
-  const focusWasInMenu = navigation.contains(document.activeElement);
+  const focused = document.activeElement;
+  const focusWasInMenu = navigation.contains(focused);
   if (compact.matches) controls.after(navigation);
   else controls.before(navigation);
   setMenu(false);
   menu.hidden = !compact.matches;
-  if (compact.matches && focusWasInMenu) menu.focus();
+  if (compact.matches && focusWasInMenu) {
+    menu.focus({ preventScroll: true });
+  } else if (!compact.matches && focused === menu) {
+    syncScrollControls();
+    (activeNavigationLink ?? navigationLinks[0]).focus({ preventScroll: true });
+  } else if (!compact.matches && focusWasInMenu) {
+    focused.focus({ preventScroll: true });
+  }
 }
 
 syncMenu();
@@ -104,16 +129,10 @@ function syncBackToTop() {
   backToTop.hidden = home.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom;
 }
 
-let activeNavigationLink;
-
 function syncScrollControls() {
   syncBackToTop();
 
-  const headerEdge = header.getBoundingClientRect().bottom + 20;
-  const page = document.documentElement;
-  const atBottom = window.scrollY > 0 && page.scrollHeight - page.clientHeight - window.scrollY <= 2;
-  const current = atBottom ? sections.at(-1) :
-    sections.findLast(section => section.getBoundingClientRect().top <= headerEdge) ?? home;
+  const current = currentSection(header.getBoundingClientRect().bottom);
   const link = navigationLinks.find(item => item.hash === `#${current.id}`);
   if (link === activeNavigationLink) return;
   activeNavigationLink?.removeAttribute('aria-current');
