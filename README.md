@@ -27,8 +27,31 @@ Open [the portfolio](http://127.0.0.1:8000/) in a browser. No dependency install
 
 ## InfinityFree handoff
 
-For manual deployment, create a free InfinityFree site and upload only `index.html`, `css/`, `js/`, and approved files in `assets/` to its web root. Enable HTTPS for the chosen subdomain and verify the public URL, layout, links, all languages, storage, and Lighthouse mobile score before recording release details. Keep assignment sources and test evidence outside the public web root. This prototype has no server-side requirements. Host-specific HTTPS and runtime behavior still need verification.
+Create a free InfinityFree site. Use FTP or File Manager to put the following files in the site's assigned `htdocs` directory. Keep the relative paths and letter case exactly as shown.
+
+```text
+htdocs/
+  index.html
+  css/style.css
+  js/main.js
+  js/translations.js
+  assets/images/IMG_1459.jpg
+  assets/images/university-system.png
+  assets/images/online-book-platform.webp
+  assets/images/food-delivery.webp
+```
+
+Keep `docs/`, `.git/`, repository Markdown files, test evidence, and original image exports outside the public directory. The site needs no build step, database, or server-side application.
+
+1. Before uploading, confirm the publication permissions in `THIRD_PARTY_LICENSES.md` and check that the local site loads all four images. Place `index.html` directly in `htdocs`, with `css/`, `js/`, and `assets/` beside it.
+2. After uploading, open the direct HTTPS subdomain without a `www` prefix in a fresh browser session. Let InfinityFree's initial browser check complete. Confirm that HTTPS works and inspect whether HTTP redirects to HTTPS.
+3. In browser DevTools, reload the page and check that the stylesheet, both scripts, and all four images load. Scroll through Projects to trigger lazy image loading. Check navigation, all four languages, language persistence, and the professional links on mobile and desktop.
+4. Run Lighthouse in mobile mode from the browser after the hosting check completes. Record the conditions and score, along with the public URL, launch date, and release commit or tag.
+
+Hosted HTTPS and deployed Lighthouse remain pending.
+
+[InfinityFree upload rules](https://forum.infinityfree.com/t/why-are-my-files-deleted-after-uploading-them/49310/) · [Free-subdomain HTTPS](https://forum.infinityfree.com/t/why-ssl-doesnt-work-on-www-subdomains-and-other-free-subdomain-ssl-issues/116209) · [Browser security check](https://forum.infinityfree.com/t/browser-security-system-features-and-limitations/49353)
 
 ## Prototype limitations
 
-Typography uses locally installed fonts and system fallbacks. Only the supplied academic projects and professional profiles are included. English B2 is listed as proficiency, and the EPAM course is marked in progress. Coursework summaries describe each subject in general terms and should be reviewed against the actual courses. See the test matrix for verification still due before submission.
+Typography uses locally installed fonts and system fallbacks. Only the supplied academic projects and professional profiles are included. Before submission, the owner should confirm the five coursework summaries against the actual modules, the basis for English B2 proficiency, and whether the EPAM course is still in progress. The portfolio makes no certification claim for those entries. The asset inventory and test record detail the remaining review.
